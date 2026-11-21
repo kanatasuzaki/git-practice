@@ -6,3 +6,4 @@ GitHubからの変更を確認するテストです！
 PCからGitHubへのアップロードテスト！
 差分確認の練習です！
 feature-testで追加した内容です！
+Pull Requestの練習用の変更です！
