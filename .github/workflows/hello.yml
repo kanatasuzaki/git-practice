@@ -17,5 +17,7 @@ jobs:
         run: echo "Hello, GitHub Actions!"
       - name: Checkout README
         run: test -f README.md
+      - name: Check README is not empty
+        run: test -s README.md
       - name: Check gitignore
         run: test -f .gitignore
