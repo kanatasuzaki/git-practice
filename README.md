@@ -7,3 +7,6 @@ PCからGitHubへのアップロードテスト！
 差分確認の練習です！
 feature-testで追加した内容です！
 Pull Requestの練習用の変更です！
+## GitHub Actionsの実習
+
+pushによる自動実行を確認しました。
