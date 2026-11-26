@@ -12,4 +12,4 @@ jobs:
 
     steps:
       - name: Hello
-        run: exit 1
+        run: echo "Hello, GitHub Actions!"
