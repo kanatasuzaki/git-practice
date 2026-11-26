@@ -1,0 +1,5 @@
+debug.log
+*.log
+temp/
+!important.log
+config.ini
