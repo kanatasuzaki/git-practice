@@ -16,4 +16,4 @@ jobs:
       - name: Hello
         run: echo "Hello, GitHub Actions!"
       - name: Checkout README
-        run: test -f README_NOT_FOUND.md
+        run: test -f README.md
