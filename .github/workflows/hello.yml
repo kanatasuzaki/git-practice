@@ -21,3 +21,5 @@ jobs:
         run: test -s README.md
       - name: Check gitignore
         run: test -f .gitignore
+      - name: Check gitignore content
+        run: grep -q "debug.log" .gitignore
