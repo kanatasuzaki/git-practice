@@ -13,7 +13,6 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     env:
-      APP_NAME: git-practice
       MSSAGE: Hello from job!
 
     steps:
@@ -26,8 +25,12 @@ jobs:
           path: message.txt
       - name: Checkout repository
         uses: actions/checkout@v5
-      - name: Hello
-        run: echo "Application name is $APP_NAME"
+      - name: Show job variable
+        run: echo "$MESSAGE"
+      - name: Show step variable
+        env:
+          MESSAGE: Hello from step!
+        run: echo "$MESSAGE"
       - name: Checkout README
         run: test -f README.md
       - name: Check README is not empty
@@ -42,10 +45,6 @@ jobs:
       runs-on: ubuntu-latest
 
       steps:
-        - name: Show step variable
-          env:
-            MESSAGE: Hello from step!
-          run: echo "$MESSAGE"
         - name: Download artifact
           uses: actions/download-artifact@v4
           with:
