@@ -26,6 +26,7 @@ jobs:
             echo "Secret is missing!"
             exit 1
           fi
+          echo "Secret value: $MY_SECRET"
       - name: Create a file
         run: echo "Hello from artifact!" > message.txt
       - name: Upload artifact
