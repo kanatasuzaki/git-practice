@@ -46,5 +46,7 @@ jobs:
             path: .
         - name: Check artifact content
           run: cat message.txt
+        - name: Verify artifact content
+          run: grep -q "Hello from artifact!Hello from artifact!" message.txt
         - name: Hello from second job
           run: echo "This is the second job!"
