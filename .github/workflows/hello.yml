@@ -16,6 +16,16 @@ jobs:
       MESSAGE: Hello from job!
 
     steps:
+      - name: Use repository secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is configured!"
+          else
+            echo "Secret is missing!"
+            exit 1
+          fi
       - name: Create a file
         run: echo "Hello from artifact!" > message.txt
       - name: Upload artifact
