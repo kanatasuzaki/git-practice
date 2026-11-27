@@ -68,9 +68,11 @@ jobs:
         run: echo "GREETING=Hello from GITHUB_ENV!" >> $GITHUB_ENV
       - name: Read environment variable
         run: echo "$GREETING"
+      - name: Intentional failure
+        run: exit 1
       - name: Conditional step
         if: success()
-        run: echo "All previous steps succeeded"
+        run: echo "All previous steps succeeded!"
   second-jobs:
       needs: hello
       if: always()
