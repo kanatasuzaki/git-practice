@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       APP_NAME: git-practice
+      MSSAGE: Hello from job!
 
     steps:
       - name: Create a file
