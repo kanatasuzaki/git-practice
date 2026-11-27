@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Create a file
-        run: echo "Hello from atrifact!" > message.txt
+        run: echo "Hello from artifact!" > message.txt
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
