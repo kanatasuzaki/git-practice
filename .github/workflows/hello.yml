@@ -13,7 +13,7 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     env:
-      MSSAGE: Hello from job!
+      MESSAGE: Hello from job!
 
     steps:
       - name: Create a file
