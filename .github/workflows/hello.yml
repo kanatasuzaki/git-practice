@@ -31,7 +31,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: cache-data
-          key: practice-cache-v1
+          key: practice-cache-v2
       - name: Use repository secret
         env:
           MY_SECRET: ${{ secrets.MY_SECRET }}
