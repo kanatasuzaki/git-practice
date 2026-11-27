@@ -39,6 +39,10 @@ jobs:
         run: test -f .gitignore
       - name: Check gitignore content
         run: grep -q "debug.log" .gitignore
+      - name: Set environment variable
+        run: echo "GREETING=Hello from GITHUB_ENV!" >> $GITHUB_ENV
+      - name: Read environment variable
+        run: echo "$GREETING"
   second-jobs:
       needs: hello
       if: always()
