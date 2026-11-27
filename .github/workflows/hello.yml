@@ -16,6 +16,8 @@ jobs:
       MESSAGE: Hello from job!
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
       - name: Create cache file
         run: |
           mkdir -p cache-data
@@ -48,8 +50,6 @@ jobs:
         with:
           name: my-message
           path: message.txt
-      - name: Checkout repository
-        uses: actions/checkout@v5
       - name: Show job variable
         run: echo "$MESSAGE"
       - name: Show step variable
