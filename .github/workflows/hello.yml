@@ -73,6 +73,9 @@ jobs:
       - name: Conditional step
         if: success()
         run: echo "All previous steps succeeded!"
+      - name: Failure handler
+        if: failure()
+        run: echo "A previous step failed!"
   second-jobs:
       needs: hello
       if: always()
