@@ -44,5 +44,7 @@ jobs:
           with:
             name: my-message
             path: .
+        - name: Check artifact content
+          run: cat message.txt
         - name: Hello from second job
           run: echo "This is the second job!"
