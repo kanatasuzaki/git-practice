@@ -20,6 +20,11 @@ jobs:
         run: |
           mkdir -p cache-data
           echo "This is cached data!" > cache-data/message.txt
+      - name: Check cache directory
+        run: |
+          pwd
+          ls -la
+          ls -la cache-data
       - name: Cache practice
         uses: actions/cache@v4
         with:
