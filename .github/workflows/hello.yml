@@ -26,3 +26,9 @@ jobs:
         run: test -f .gitignore
       - name: Check gitignore content
         run: grep -q "debug.log" .gitignore
+  second-jobs:
+      runs-on: ubunth-latest
+
+      steps:
+        - name: Hello from second job
+          run: echo "This is the second job!"
