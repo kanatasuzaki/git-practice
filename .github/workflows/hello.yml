@@ -12,6 +12,8 @@ on:
 jobs:
   hello:
     runs-on: ubuntu-latest
+    env:
+      APP_NAME: git-practice
 
     steps:
       - name: Create a file
@@ -24,7 +26,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
       - name: Hello
-        run: echo "Hello, GitHub Actions!"
+        run: echo "Application name is $APP_NAME"
       - name: Checkout README
         run: test -f README.md
       - name: Check README is not empty
