@@ -27,7 +27,7 @@ jobs:
       - name: Check gitignore content
         run: grep -q "debug.log" .gitignore
   second-jobs:
-      runs-on: ubunth-latest
+      runs-on: ubuntu-latest
 
       steps:
         - name: Hello from second job
