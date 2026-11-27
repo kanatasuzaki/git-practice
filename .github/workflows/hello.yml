@@ -17,7 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
       - name: Hello
-        run: echo "Hello, GitHub Actions!"
+        run: exit 1
       - name: Checkout README
         run: test -f README.md
       - name: Check README is not empty
