@@ -16,6 +16,15 @@ jobs:
       MESSAGE: Hello from job!
 
     steps:
+      - name: Create cache file
+        run: |
+          mkdir -p cache-data
+          echo "This is cached data!" > cache-data/message.txt
+      - name: Cache practice
+        uses: actions/cache@v4
+        with:
+          path: cache-data
+          key: practice-cache-v1
       - name: Use repository secret
         env:
           MY_SECRET: ${{ secrets.MY_SECRET }}
