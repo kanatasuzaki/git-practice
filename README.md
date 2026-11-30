@@ -8,8 +8,6 @@ PCからGitHubへのアップロードテスト！
 feature-testで追加した内容です！
 Pull Requestの練習用の変更です！
 
-
-
 \## 開発環境のセットアップ
 
 
@@ -31,4 +29,3 @@ Pull Requestの練習用の変更です！
 ```powershell
 
 git clone https://github.com/kanatasuzaki/git-practice.git
-

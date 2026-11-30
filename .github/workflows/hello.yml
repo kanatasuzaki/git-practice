@@ -1,0 +1,104 @@
+name: Hello Actions
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    env:
+      MESSAGE: Hello from job!
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Create cache file
+        run: |
+          mkdir -p cache-data
+          echo "This is cached data!" > cache-data/message.txt
+      - name: Check cache directory
+        run: |
+          pwd
+          ls -la
+          ls -la cache-data
+      - name: Cache practice
+        uses: actions/cache@v4
+        with:
+          path: cache-data
+          key: practice-cache-v2
+      - name: Use repository secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is configured!"
+          else
+            echo "Secret is missing!"
+            exit 1
+          fi
+          echo "Secret value: $MY_SECRET"
+      - name: Create a file
+        run: echo "Hello from artifact!" > message.txt
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-message
+          path: message.txt
+      - name: Show job variable
+        run: echo "$MESSAGE"
+      - name: Show step variable
+        env:
+          MESSAGE: Hello from step!
+        run: echo "$MESSAGE"
+      - name: Checkout README
+        run: test -f README.md
+      - name: Check README is not empty
+        run: test -s README.md
+      - name: Check gitignore
+        run: test -f .gitignore
+      - name: Check gitignore content
+        run: grep -q "debug.log" .gitignore
+      - name: Set environment variable
+        run: echo "GREETING=Hello from GITHUB_ENV!" >> $GITHUB_ENV
+      - name: Read environment variable
+        run: echo "$GREETING"
+      - name: Conditional step
+        if: success()
+        run: echo "All previous steps succeeded!"
+      - name: Failure handler
+        if: failure()
+        run: echo "A previous step failed!"
+      - name: Push only step
+        if: github.event_name == 'push'
+        run: echo "This workflow was triggered by a push!"
+      - name: Pull Request only step
+        if: github.event_name == 'pull_request'
+        run: echo "This workflow was triggered by a pull request!"
+      - name: Main branch only step
+        if: github.ref == 'refs/heads/main'
+        run: echo "This workflow is running on the main branch!"
+      - name: Show github.ref
+        run: echo "github.ref is ${{ github.ref }}"
+  second-jobs:
+      needs: hello
+      if: always()
+      runs-on: ubuntu-latest
+
+      steps:
+        - name: Download artifact
+          uses: actions/download-artifact@v4
+          with:
+            name: my-message
+            path: .
+        - name: Check artifact content
+          run: cat message.txt
+        - name: Verify artifact content
+          run: grep -q "Hello from artifact!" message.txt
+        - name: Hello from second job
+          run: echo "This is the second job!"
