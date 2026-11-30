@@ -12,3 +12,4 @@ Pull Requestの練習用の変更です！
 pushによる自動実行を確認しました。
 GitHub ActionsのPull Request実行を練習中です。
 PRイベントの条件分岐をテスト中
+ブランチ条件分岐のPRテスト
