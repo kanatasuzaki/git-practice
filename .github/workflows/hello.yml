@@ -76,6 +76,9 @@ jobs:
       - name: Failure handler
         if: failure()
         run: echo "A previous step failed!"
+      - name: Push only step
+        if: github.event_name == 'push'
+        run: echo "This workflow was triggered by a push!"
   second-jobs:
       needs: hello
       if: always()
