@@ -28,7 +28,7 @@ jobs:
           ls -la
           ls -la cache-data
       - name: Cache practice
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: cache-data
           key: practice-cache-v2
