@@ -77,6 +77,9 @@ jobs:
       - name: Push only step
         if: github.event_name == 'push'
         run: echo "This workflow was triggered by a push!"
+      - name: Pull Request only step
+        if: github.event_name == 'pull_request'
+        run: echo "This workflow was triggered by a pull request!"
   second-jobs:
       needs: hello
       if: always()
