@@ -7,14 +7,8 @@ PCからGitHubへのアップロードテスト！
 差分確認の練習です！
 feature-testで追加した内容です！
 Pull Requestの練習用の変更です！
-## GitHub Actionsの実習
 
-pushによる自動実行を確認しました。
-GitHub ActionsのPull Request実行を練習中です。
-PRイベントの条件分岐をテスト中
-ブランチ条件分岐のPRテスト
-
-## Gitの基本操作
+\## 開発環境のセットアップ
 
 - `git add`：変更したファイルをステージングする
 - `git commit`：変更内容をローカルリポジトリに記録する
@@ -37,3 +31,21 @@ PRイベントの条件分岐をテスト中
 | docs/ | ドキュメント変更 |
 | refactor/ | コード整理 |
 | test/ | テスト関連 |
+
+\### 必要なソフトウェア
+
+\- Git
+
+\- Windows PowerShell
+
+\- テキストエディタ（Visual Studio Codeなど）
+
+
+
+\### リポジトリの取得
+
+
+
+```powershell
+
+git clone https://github.com/kanatasuzaki/git-practice.git
