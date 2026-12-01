@@ -8,7 +8,7 @@ PCからGitHubへのアップロードテスト！
 feature-testで追加した内容です！
 Pull Requestの練習用の変更です！
 
-\## 開発環境のセットアップ
+## 開発環境のセットアップ
 
 - `git add`：変更したファイルをステージングする
 - `git commit`：変更内容をローカルリポジトリに記録する
@@ -32,17 +32,17 @@ Pull Requestの練習用の変更です！
 | refactor/ | コード整理 |
 | test/ | テスト関連 |
 
-\### 必要なソフトウェア
+### 必要なソフトウェア
 
-\- Git
+- Git
 
-\- Windows PowerShell
+- Windows PowerShell
 
-\- テキストエディタ（Visual Studio Codeなど）
+- テキストエディタ（Visual Studio Codeなど）
 
 
 
-\### リポジトリの取得
+### リポジトリの取得
 
 
 
